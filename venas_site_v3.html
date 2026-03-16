@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VENAS</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0a0a0a;
+color:white;
+}
+
+/* LOGIN SCREEN */
+
+#loginScreen{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(180deg,#000,#111);
+flex-direction:column;
+}
+
+.logo{
+font-size:70px;
+font-weight:bold;
+letter-spacing:6px;
+color:#ff1e1e;
+margin-bottom:30px;
+}
+
+.loginBox{
+background:#141414;
+padding:40px;
+border-radius:12px;
+width:280px;
+display:flex;
+flex-direction:column;
+gap:15px;
+box-shadow:0 0 30px rgba(255,0,0,0.2);
+}
+
+.loginBox input{
+padding:12px;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+.loginBox button{
+padding:12px;
+border:none;
+background:#ff1e1e;
+color:white;
+font-weight:bold;
+cursor:pointer;
+border-radius:6px;
+transition:0.3s;
+}
+
+.loginBox button:hover{
+transform:scale(1.05);
+}
+
+/* MAIN SITE */
+
+#site{
+display:none;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#000;
+border-bottom:1px solid #222;
+}
+
+nav h1{
+color:#ff1e1e;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+/* HERO */
+
+.hero{
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:radial-gradient(circle at center,#111,#000);
+}
+
+.hero h2{
+font-size:65px;
+color:#ff1e1e;
+animation:fadeUp 1s ease;
+}
+
+.hero p{
+margin-top:10px;
+opacity:0.8;
+animation:fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* SECTIONS */
+
+.section{
+padding:90px 10%;
+text-align:center;
+}
+
+.section h2{
+color:#ff1e1e;
+margin-bottom:15px;
+font-size:40px;
+}
+
+.cards{
+margin-top:40px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.card{
+background:#151515;
+padding:30px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(255,0,0,0.2);
+}
+
+/* FOOTER */
+
+footer{
+margin-top:60px;
+padding:35px;
+text-align:center;
+background:#050505;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginScreen">
+
+<div class="logo">VENAS</div>
+
+<div class="loginBox">
+<input id="username" placeholder="Nome">
+<input id="password" type="password" placeholder="Senha">
+<button onclick="login()">NEXT</button>
+</div>
+
+</div>
+
+
+<!-- SITE -->
+
+<div id="site">
+
+<nav>
+<h1>VENAS</h1>
+
+<ul>
+<li>Home</li>
+<li>Time</li>
+<li>Projetos</li>
+<li>Contato</li>
+</ul>
+
+</nav>
+
+
+<section class="hero">
+
+<h2>BEM-VINDO À VENAS</h2>
+<p id="welcomeUser"></p>
+
+</section>
+
+
+<section class="section">
+
+<h2>Sobre a VENAS</h2>
+
+<p>
+A VENAS é uma organização criada por Samuel e Guilherme.
+O objetivo é construir projetos, jogos, conteúdos e uma comunidade forte.
+</p>
+
+</section>
+
+
+<section class="section">
+
+<h2>Fundadores</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Samuel</h3>
+<p>Criador da VENAS</p>
+</div>
+
+<div class="card">
+<h3>Guilherme</h3>
+<p>Criador da VENAS</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h2>Projetos</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>VENAS Gaming</h3>
+<p>Equipe competitiva e criação de conteúdo.</p>
+</div>
+
+<div class="card">
+<h3>VENAS Community</h3>
+<p>Comunidade e projetos online.</p>
+</div>
+
+<div class="card">
+<h3>VENAS Future</h3>
+<p>Ideias e projetos que ainda vão nascer.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<footer>
+
+© 2026 VENAS • Criado por Samuel e Guilherme
+
+</footer>
+
+</div>
+
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user.length < 1 || pass.length < 1){
+alert("Coloque nome e senha");
+return;
+}
+
+localStorage.setItem("venasUser",user);
+
+document.getElementById("loginScreen").style.display="none";
+document.getElementById("site").style.display="block";
+
+document.getElementById("welcomeUser").innerText="Bem-vindo, "+user+"!";
+
+}
+
+</script>
+
+</body>
+</html>
